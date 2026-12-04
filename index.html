@@ -1,11 +1,28 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head><meta charset="UTF-8"><title>VortexLabz</title></head>
+<head>
+<meta charset="UTF-8">
+<title>VortexLabz</title>
+<style>
+  body { margin: 0; font-family: Arial, sans-serif; }
+  .frame-topo {
+    background-color: #228B22;
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+  }
+  .conteudo { padding: 80px 20px 20px; }
+</style>
+</head>
 <body>
+<div class="frame-topo"></div>
+<div class="conteudo"></div>
 <script>
   const texto = document.createElement("h1");
   texto.innerHTML = '<span style="color:#00008B">Vortex</span><span style="color:#90EE90">Labz</span>';
-  document.body.appendChild(texto);
+  document.querySelector(".conteudo").appendChild(texto);
 </script>
 </body>
 </html>
