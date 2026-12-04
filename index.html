@@ -2,159 +2,235 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>VortexLabz</title>
 <style>
-  body {
-    margin: 0;
-    padding: 15px;
-    font-family: "Segoe UI", Arial, sans-serif;
-    background: #fff;
-  }
-  .frame {
-    border: 5px solid #000;
+  :root {
     box-sizing: border-box;
-    max-width: 800px;
-    margin: 0 auto 20px;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg:#000; --fg:#fff; --line:#fff; --blue:#7b84ff; --green:#3fd16a; --brown:#d99a77; --card:#1a1a1a; --yellow:#FFC90E; color-scheme:dark;
   }
-  .vortex { color: #3F48CC; }
-  .labz   { color: #22B14C; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { margin:0; padding:15px; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--fg); }
+  .wrap { max-width:800px; margin:0 auto; }
+  .frame { border:5px solid var(--line); box-sizing:border-box; margin-bottom:20px; }
+  .vortex { color:var(--blue); } .labz { color:var(--green); } .destaque { color:var(--brown); }
 
-  /* Topo */
-  .topo { padding: 10px 15px; }
-  .topo h1 { margin: 0; font-size: 56px; }
+  .topo { padding:10px 15px; display:flex; justify-content:space-between; align-items:center; gap:10px; }
+  .topo h1 { margin:0; font-size:clamp(34px,8vw,56px); }
+  button { font:inherit; cursor:pointer; border:3px solid var(--line); background:var(--bg); color:var(--fg); padding:8px 14px; font-weight:bold; border-radius:6px; }
+  button.verde { background:var(--green); color:#000; }
 
-  /* Sobre nós */
-  .sobre {
-    padding: 50px 120px;
-    min-height: 260px;
-  }
-  .sobre h2 { margin: 0; font-size: 56px; line-height: 1.3; }
+  .sobre { padding:20px 25px; min-height:160px; }
+  .sobre p { margin:0; font-size:clamp(18px,4vw,26px); font-weight:bold; line-height:1.35; }
 
-  /* Produtos */
-  .titulo-produtos {
-    max-width: 800px;
-    margin: 0 auto 5px;
-    padding-left: 300px;
-    font-size: 26px;
-    font-weight: bold;
-  }
-  .produtos {
-    max-width: 800px;
-    height: 260px;
-    margin: 0 auto;
-    overflow-y: scroll;
-    border: 5px solid #000;
-    box-sizing: border-box;
-    padding: 15px 20px;
-  }
-  .produto {
-    display: flex;
-    align-items: center;
-    gap: 30px;
-    margin-bottom: 30px;
-  }
-  .imagem-box {
-    position: relative;
-    width: 210px;
-    height: 210px;
-    border: 5px solid #000;
-    box-sizing: border-box;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .losango {
-    width: 100px;
-    height: 100px;
-    background: #22B14C;
-    transform: rotate(45deg);
-  }
-  .desconto {
-    position: absolute;
-    top: -15px;
-    left: -20px;
-    background: #FFC90E;
-    padding: 12px 14px;
-    font-size: 13px;
-    font-weight: bold;
-    transform: rotate(-10deg);
-  }
-  .preco {
-    position: absolute;
-    bottom: -32px;
-    left: 0;
-    width: 100%;
-    text-align: center;
-    font-size: 22px;
-    font-weight: bold;
-    color: #3F48CC;
-  }
-  .info h3 { margin: 0; font-size: 48px; color: #3F48CC; }
-  .info p  { margin: 10px 0 0; font-size: 42px; font-weight: bold; color: #22B14C; }
+  .titulo-produtos { font-size:26px; font-weight:bold; margin:0 0 5px 20px; }
+  .produtos { height:300px; overflow-y:scroll; border:5px solid var(--line); box-sizing:border-box; padding:15px 20px 40px; margin-bottom:20px; scrollbar-color:var(--blue) var(--bg); }
+  .produto { display:flex; align-items:center; gap:25px; margin-bottom:50px; flex-wrap:wrap; }
+  .imagem-box { position:relative; width:170px; height:170px; border:5px solid var(--line); box-sizing:border-box; flex-shrink:0; display:flex; align-items:center; justify-content:center; }
+  .losango { width:80px; height:80px; background:var(--green); transform:rotate(45deg); }
+  .desconto { position:absolute; top:-15px; left:-20px; background:var(--yellow); color:#000; padding:10px 12px; font-size:13px; font-weight:bold; transform:rotate(-10deg); }
+  .preco { position:absolute; bottom:-34px; left:0; width:100%; text-align:center; font-size:20px; font-weight:bold; color:var(--blue); }
+  .preco s { color:var(--fg); opacity:.55; font-size:15px; margin-right:6px; }
+  .info h3 { margin:0; font-size:clamp(28px,6vw,44px); color:var(--blue); }
+  .info p { margin:8px 0 0; font-size:clamp(24px,5vw,38px); font-weight:bold; color:var(--green); }
 
-  /* Barra de rolagem (quadro preto com traço azul) */
-  .produtos::-webkit-scrollbar { width: 22px; }
-  .produtos::-webkit-scrollbar-track {
-    background: #fff;
-    border-left: 5px solid #000;
-  }
-  .produtos::-webkit-scrollbar-thumb {
-    background: #3F48CC;
-    border: 8px solid #fff;
-    border-radius: 12px;
-  }
-  .produtos { scrollbar-color: #3F48CC #fff; }
+  .comprar { background:var(--green); color:#000; font-size:22px; padding:12px 26px; border-radius:8px; }
+  .comprar:hover { filter:brightness(1.1); }
+  .msg-compra { margin:-10px 0 20px 5px; font-weight:bold; font-size:18px; color:var(--green); min-height:1.3em; }
+  .admin { padding:20px; display:none; }
+  .admin.aberto { display:block; }
+  .admin h2 { margin:0 0 12px; font-size:26px; }
+  .admin h3 { margin:22px 0 10px; font-size:20px; }
+  .login { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  input { font:inherit; padding:7px 9px; border:3px solid var(--line); background:var(--bg); color:var(--fg); border-radius:6px; width:110px; max-width:100%; }
+  .tabela-wrap { overflow-x:auto; }
+  table { border-collapse:collapse; width:100%; min-width:420px; }
+  th,td { text-align:left; padding:8px 6px; border-bottom:2px solid var(--line); }
+  .msg { margin-top:10px; font-weight:bold; color:var(--green); min-height:1.2em; }
+  .erro { color:#d33; }
+
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+  .kpi { background:var(--card); border:3px solid var(--line); border-radius:8px; padding:10px 12px; }
+  .kpi span { display:block; font-size:13px; opacity:.75; }
+  .kpi b { font-size:24px; color:var(--blue); }
+  .barra-linha { display:flex; align-items:center; gap:8px; margin:8px 0; font-size:14px; font-weight:bold; }
+  .barra-linha .nome { width:80px; flex-shrink:0; }
+  .barra-fundo { flex:1; background:var(--card); border:2px solid var(--line); border-radius:6px; height:26px; overflow:hidden; }
+  .barra { height:100%; background:var(--green); }
+  .barra-linha .val { width:90px; text-align:right; flex-shrink:0; }
 </style>
 </head>
 <body>
+<div class="wrap">
 
-<div class="frame topo">
-  <h1><span class="vortex">Vortex</span><span class="labz">Labz</span></h1>
-</div>
+  <div class="frame topo">
+    <h1><span class="vortex">Vortex</span><span class="labz">Labz</span></h1>
+    <button id="btnAdmin" style="display:none">Admin</button>
+  </div>
 
-<div class="frame sobre">
-  <h2>Aqui a Parte do Sobre nós</h2>
-</div>
+  <div class="frame sobre">
+    <p>O que é <span class="vortex">Vortex</span><span class="labz">Labz</span>? É uma <span class="destaque">Fábrica de Produtos</span> com Ciência da Computação, um pequeno time que faz Produtos Elétricos.</p>
+  </div>
 
-<div class="titulo-produtos">Produtos</div>
+  <div class="titulo-produtos">Produtos</div>
+  <div class="produtos" id="lista"></div>
+  <div class="msg-compra" id="msgCompra"></div>
 
-<div class="produtos">
-  <div class="produto">
-    <div class="imagem-box">
-      <div class="desconto">Desconto de 15%</div>
-      <div class="losango"></div>
-      <div class="preco">R$ 000,00</div>
-    </div>
-    <div class="info">
-      <h3>Produto 01</h3>
-      <p>Descrição</p>
+  <div class="frame admin" id="admin">
+    <h2>Painel de Administrador</h2>
+
+    <div id="telaPainel">
+      <h3>Editar produtos</h3>
+      <div class="tabela-wrap">
+        <table>
+          <thead><tr><th>Produto</th><th>Descrição</th><th>Preço (R$)</th><th>Desconto (%)</th><th>Final</th></tr></thead>
+          <tbody id="linhas"></tbody>
+        </table>
+      </div>
+      <p style="margin:12px 0 0">
+        <button class="verde" id="btnSalvar">Salvar</button>
+        <button id="btnReset">Restaurar padrão</button>
+      </p>
+      <div class="msg" id="msgAdmin"></div>
+
+      <h3>Dashboard</h3>
+      <div class="cards" id="kpis"></div>
+      <h3>Preço final por produto</h3>
+      <div id="grafico"></div>
     </div>
   </div>
 
-  <div class="produto">
-    <div class="imagem-box">
-      <div class="losango"></div>
-      <div class="preco">R$ 000,00</div>
-    </div>
-    <div class="info">
-      <h3>Produto 02</h3>
-      <p>Descrição</p>
-    </div>
-  </div>
-
-  <div class="produto">
-    <div class="imagem-box">
-      <div class="losango"></div>
-      <div class="preco">R$ 000,00</div>
-    </div>
-    <div class="info">
-      <h3>Produto 03</h3>
-      <p>Descrição</p>
-    </div>
-  </div>
 </div>
 
+<script>
+  const PADRAO = [
+    { id:1, nome:"Produto 01", descricao:"Descrição", preco:100, desconto:15 },
+    { id:2, nome:"Produto 02", descricao:"Descrição", preco:200, desconto:0 },
+    { id:3, nome:"Produto 03", descricao:"Descrição", preco:300, desconto:0 }
+  ];
+  let produtos = JSON.parse(JSON.stringify(PADRAO));
+  let ref = null, podeEditar = false;
+
+  function normalizar(items) {
+    return Array.isArray(items) && items.length === 3 ? items.map(x => ({ ...x, descricao: x.descricao ?? "Descrição" })) : null;
+  }
+  async function guardar() {
+    if (!ref) return false;
+    try { await ref.set({ items: produtos }); return true; } catch (e) { return false; }
+  }
+  async function iniciar() {
+    let db = null;
+    try {
+      const user = await window.claude.use("user");
+      podeEditar = ((await user?.isOwner()) || (await user?.canEdit())) ? true : false;
+      db = await window.claude.use("db");
+    } catch (e) {}
+    if (db) {
+      ref = db.doc("loja/produtos");
+      ref.onSnapshot(snap => {
+        if (!snap.exists) return;
+        const p = normalizar(snap.data().items);
+        if (!p) return;
+        produtos = p; renderLoja();
+        const foco = document.activeElement;
+        if (!(foco && document.getElementById("linhas").contains(foco))) { renderLinhas(); renderDash(); }
+      }, () => {});
+    }
+    if (podeEditar && ref) document.getElementById("btnAdmin").style.display = "";
+  }
+  const brl = v => v.toLocaleString("pt-BR", { style:"currency", currency:"BRL" });
+  const final = p => p.preco * (1 - p.desconto / 100);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+  function renderLoja() {
+    document.getElementById("lista").innerHTML = produtos.map((p, i) => `
+      <div class="produto">
+        <div class="imagem-box">
+          ${p.desconto > 0 ? `<div class="desconto">Desconto de ${p.desconto}%</div>` : ""}
+          <div class="losango"></div>
+          <div class="preco">${p.desconto > 0 ? `<s>${brl(p.preco)}</s>` : ""}${brl(final(p))}</div>
+        </div>
+        <div class="info"><h3>${esc(p.nome)}</h3><p>${esc(p.descricao)}</p></div>
+        <button class="comprar" data-i="${i}">Comprar</button>
+      </div>`).join("");
+  }
+
+  function renderLinhas() {
+    document.getElementById("linhas").innerHTML = produtos.map((p, i) => `
+      <tr>
+        <td><input type="text" maxlength="30" value="${esc(p.nome)}" data-i="${i}" data-c="nome" style="width:150px"></td>
+        <td><input type="text" maxlength="60" value="${esc(p.descricao)}" data-i="${i}" data-c="descricao" style="width:180px"></td>
+        <td><input type="number" min="0" step="0.01" value="${p.preco}" data-i="${i}" data-c="preco"></td>
+        <td><input type="number" min="0" max="100" step="1" value="${p.desconto}" data-i="${i}" data-c="desconto"></td>
+        <td id="fin${i}">${brl(final(p))}</td>
+      </tr>`).join("");
+    document.querySelectorAll("#linhas input").forEach(inp => inp.addEventListener("input", () => {
+      const i = +inp.dataset.i, c = inp.dataset.c;
+      if (c === "descricao") { produtos[i].descricao = inp.value; return; }
+      if (c === "nome") { produtos[i].nome = inp.value.trim() || "Produto " + (i + 1); renderDash(); return; }
+      let v = parseFloat(inp.value); if (isNaN(v) || v < 0) v = 0; if (c === "desconto" && v > 100) v = 100;
+      produtos[i][c] = v;
+      document.getElementById("fin" + i).textContent = brl(final(produtos[i]));
+      renderDash();
+    }));
+  }
+
+  function renderDash() {
+    const finais = produtos.map(final);
+    const total = produtos.reduce((s, p) => s + p.preco, 0);
+    const totalFinal = finais.reduce((s, v) => s + v, 0);
+    const comDesc = produtos.filter(p => p.desconto > 0).length;
+    const economia = total - totalFinal;
+    const kpis = [
+      ["Produtos", produtos.length],
+      ["Preço médio final", brl(totalFinal / produtos.length)],
+      ["Com desconto", comDesc + " de " + produtos.length],
+      ["Valor total (sem desc.)", brl(total)],
+      ["Valor total (com desc.)", brl(totalFinal)],
+      ["Desconto total", brl(economia)]
+    ];
+    document.getElementById("kpis").innerHTML = kpis.map(k => `<div class="kpi"><span>${k[0]}</span><b>${k[1]}</b></div>`).join("");
+    const max = Math.max(...finais, 1);
+    document.getElementById("grafico").innerHTML = produtos.map((p, i) => `
+      <div class="barra-linha">
+        <div class="nome">${esc(p.nome)}</div>
+        <div class="barra-fundo"><div class="barra" style="width:${(finais[i] / max) * 100}%"></div></div>
+        <div class="val">${brl(finais[i])}</div>
+      </div>`).join("");
+  }
+
+  function aviso(texto) {
+    const m = document.getElementById("msgAdmin");
+    m.textContent = texto;
+    setTimeout(() => { m.textContent = ""; }, 2500);
+  }
+
+  document.getElementById("btnAdmin").addEventListener("click", () => document.getElementById("admin").classList.toggle("aberto"));
+  document.getElementById("btnSalvar").addEventListener("click", async () => {
+    const ok = await guardar(); renderLoja(); renderDash();
+    aviso(ok ? "Alterações salvas para todos!" : "Não foi possível salvar.");
+  });
+  document.getElementById("btnReset").addEventListener("click", async () => {
+    produtos = JSON.parse(JSON.stringify(PADRAO));
+    const ok = await guardar(); renderLoja(); renderLinhas(); renderDash();
+    aviso(ok ? "Valores padrão restaurados." : "Não foi possível salvar.");
+  });
+
+  // Para receber pedidos, coloque aqui o link do seu WhatsApp, ex.: "https://wa.me/5541999999999"
+  const LINK_COMPRA = "";
+  document.getElementById("lista").addEventListener("click", e => {
+    const b = e.target.closest(".comprar"); if (!b) return;
+    const p = produtos[+b.dataset.i];
+    const texto = "Quero comprar " + p.nome + " por " + brl(final(p));
+    const m = document.getElementById("msgCompra");
+    m.textContent = "Pedido: " + texto + ".";
+    if (LINK_COMPRA.startsWith("https://")) window.open(LINK_COMPRA + "?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    setTimeout(() => { m.textContent = ""; }, 4000);
+  });
+
+  renderLoja(); renderLinhas(); renderDash(); iniciar();
+</script>
 </body>
 </html>
