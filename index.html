@@ -2,27 +2,54 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VortexLabz</title>
 <style>
-  body { margin: 0; font-family: Arial, sans-serif; }
-  .frame-topo {
-    background-color: #228B22;
-    height: 60px;
-    width: 100%;
-    position: fixed;
-    top: 0;
-    left: 0;
+  body {
+    margin: 0;
+    padding: 10px;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: #fff;
   }
-  .conteudo { padding: 80px 20px 20px; }
+  .frame {
+    border: 5px solid #000;
+    box-sizing: border-box;
+    max-width: 790px;
+    margin-bottom: 20px;
+  }
+  .frame-titulo { padding: 10px 35px; }
+  .frame-titulo h1 {
+    margin: 0;
+    font-size: 64px;
+  }
+  .frame-texto {
+    padding: 15px 20px;
+    min-height: 255px;
+  }
+  .frame-texto p {
+    margin: 0;
+    font-size: 26px;
+    font-weight: bold;
+    line-height: 1.35;
+  }
+  .vortex { color: #3F48CC; }
+  .labz   { color: #22B14C; }
+  .destaque { color: #B97A57; }
 </style>
 </head>
 <body>
-<div class="frame-topo"></div>
-<div class="conteudo"></div>
-<script>
-  const texto = document.createElement("h1");
-  texto.innerHTML = '<span style="color:#00008B">Vortex</span><span style="color:#90EE90">Labz</span>';
-  document.querySelector(".conteudo").appendChild(texto);
-</script>
+
+<div class="frame frame-titulo">
+  <h1><span class="vortex">Vortex</span><span class="labz">Labz</span></h1>
+</div>
+
+<div class="frame frame-texto">
+  <p>
+    O que é <span class="vortex">Vortex</span><span class="labz">Labz</span>?
+    É uma <span class="destaque">Fábrica de Produtos</span> com Ciência da Computação,
+    um pequeno time que faz Produtos Elétricos.
+  </p>
+</div>
+
 </body>
 </html>
